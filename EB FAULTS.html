@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMC Site Data Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .form-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 500px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, textarea, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>EB FAULTS</h2>
+        <form id="dataForm">
+
+            <label>OMC ID</label>
+            <input type="text" name="omc_id" required>
+
+            <label>Indus Site ID</label>
+            <input type="text" name="indus_site_id" required>
+
+            <label>Site</label>
+            <input type="text" name="site" required>
+
+            <label>District</label>
+            <input type="text" name="district">
+
+            <label>ABH Name</label>
+            <input type="text" name="abh_name">
+
+            <label>CBH Name</label>
+            <input type="text" name="cbh_name">
+
+            <label>EB Disconnected Date</label>
+            <input type="date" name="eb_date">
+
+            <label>Reason</label>
+            <textarea name="reason" rows="3"></textarea>
+
+            <label>Status</label>
+            <select name="status" required>
+                <option value="">Select Status</option>
+                <option value="Open">Open</option>
+                <option value="Closed">Closed</option>
+                <option value="In Progress">In Progress</option>
+            </select>
+
+            <button type="submit">Submit</button>
+            <div class="success" id="successMsg">Data submitted successfully!</div>
+
+        </form>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbz221j_wxwisnRopaqM_2Qj84EqhlgrvgMkRu0-9muDWIE_i54fptduVRyqYypRESoRJw/exec';
+        const form = document.getElementById('dataForm');
+        const successMsg = document.getElementById('successMsg');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+
+            fetch(scriptURL, {
+                method: 'POST',
+                body: new FormData(form)
+            })
+            .then(response => {
+                successMsg.style.display = 'block';
+                form.reset();
+            })
+            .catch(error => alert('Error: ' + error.message));
+        });
+    </script>
+</body>
+</html>
